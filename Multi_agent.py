@@ -1,7 +1,7 @@
 import os
-from langchain.agents import Tool, initialize_agent
-from langchain.tools import DuckDuckGoSearchRun
-from langchain.prompts import PromptTemplate
+from langchain_core.tools import Tool
+from langchain_community.tools import DuckDuckGoSearchRun
+from langchain_core.prompts import PromptTemplate
 import google.generativeai as genai
 
 
@@ -10,8 +10,7 @@ from dotenv import load_dotenv
 load_dotenv() 
 api_key = os.environ.get('GOOGLE_API')
 genai.configure(api_key=api_key)
-llm=genai.GenerativeModel("gemini-pro")
-
+llm=genai.GenerativeModel("gemini-flash-latest")
 # 2. Define Tools
 search_tool = Tool(
     name="DuckDuckGo Search",

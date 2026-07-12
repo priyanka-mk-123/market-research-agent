@@ -39,48 +39,42 @@ if st.button("Run Multi-Agent System"):
         with st.expander("Step 3: Resource Collector Agent - Resources Collected"):
             st.text_area("Resources Output", value=result["resources"], height=300)
 
-        
-result = run_multi_agent_system(company_name)
-# Prepare the Markdown content for download
-def prepare_markdown(result):
-    markdown_content = "# Multi-Agent System Summary\n\n"
+        # Prepare the Markdown content for download
+        def prepare_markdown(result):
+            markdown_content = "# Multi-Agent System Summary\n\n"
 
-    # Step 1: Trends
-    markdown_content += "## Step 1: Data Collector Agent - Trends Identified\n"
-    markdown_content += f"{result['trends']}\n\n"
-    
-    # Step 2: Use Cases
-    markdown_content += "## Step 2: Use Case Generator Agent - Use Cases Generated\n"
-    markdown_content += f"{result['use_cases']}\n\n"
-    
-    # Step 3: Resources
-    markdown_content += "## Step 3: Resource Collector Agent - Resources Collected\n"
-    markdown_content += f"{result['resources']}\n\n"
+            # Step 1: Trends
+            markdown_content += "## Step 1: Data Collector Agent - Trends Identified\n"
+            markdown_content += f"{result['trends']}\n\n"
 
-    return markdown_content
+            # Step 2: Use Cases
+            markdown_content += "## Step 2: Use Case Generator Agent - Use Cases Generated\n"
+            markdown_content += f"{result['use_cases']}\n\n"
 
-# Generate Markdown content
-markdown_content = prepare_markdown(result)
+            # Step 3: Resources
+            markdown_content += "## Step 3: Resource Collector Agent - Resources Collected\n"
+            markdown_content += f"{result['resources']}\n\n"
 
-# Display result in Streamlit
-#st.title("Market Research & Use Case Generation Multi-AI Agent System")
-#st.markdown("This application allows you to input a company name and get insights from a multi-agent system.")
+            return markdown_content
 
-# Display the results with clickable links
-with st.expander("Download Summary"):
-    # Regex pattern to find URLs in the output
-    url_pattern = r'(https?://[^\s]+)'
-    
-    # Replace URLs in the output with Markdown formatted links
-    clickable_output = re.sub(url_pattern, r'[\1](\1)', result["resources"])
-    
-    # Display the result with clickable links using markdown
-    st.markdown(clickable_output, unsafe_allow_html=True)
+        # Generate Markdown content
+        markdown_content = prepare_markdown(result)
 
-# Provide download button for the entire summary as a markdown file
-st.download_button(
-    label="Download Summary as Markdown File",
-    data=markdown_content,
-    file_name="multi_agent_system_summary.md",
-    mime="text/markdown"
-)
+        # Display the results with clickable links
+        with st.expander("Download Summary"):
+            # Regex pattern to find URLs in the output
+            url_pattern = r'(https?://[^\s]+)'
+
+            # Replace URLs in the output with Markdown formatted links
+            clickable_output = re.sub(url_pattern, r'[\1](\1)', result["resources"])
+
+            # Display the result with clickable links using markdown
+            st.markdown(clickable_output, unsafe_allow_html=True)
+
+        # Provide download button for the entire summary as a markdown file
+        st.download_button(
+            label="Download Summary as Markdown File",
+            data=markdown_content,
+            file_name="multi_agent_system_summary.md",
+            mime="text/markdown"
+        )
